@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCB Backlog Trend Dashboard — VAA Backdated Termination Monitoring (Q1 2026)</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --sap-blue: #0070f2;
+    --sap-dark: #1c2b33;
+    --sap-mid: #32424a;
+    --sap-light: #f5f6f7;
+    --danger: #bb0000;
+    --warn: #e9730c;
+    --ok: #107e3e;
+    --neutral: #5b738b;
+    --card-bg: #ffffff;
+    --border: #e0e5e9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: '72', 'SAP-icons', Arial, sans-serif;
+    background: #f0f2f5;
+    color: #1c2b33;
+    font-size: 14px;
+  }
+  header {
+    background: var(--sap-dark);
+    color: #fff;
+    padding: 18px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  header h1 { font-size: 20px; font-weight: 600; letter-spacing: 0.3px; }
+  header .sub { font-size: 12px; opacity: 0.7; margin-top: 3px; }
+  .badge {
+    background: var(--sap-blue);
+    color: #fff;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .container { max-width: 1400px; margin: 0 auto; padding: 24px 28px; }
+
+  /* KPI row */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .kpi-card {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 20px 22px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  }
+  .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--neutral); margin-bottom: 8px; }
+  .kpi-value { font-size: 32px; font-weight: 700; line-height: 1; }
+  .kpi-value.red   { color: var(--danger); }
+  .kpi-value.warn  { color: var(--warn); }
+  .kpi-value.green { color: var(--ok); }
+  .kpi-value.blue  { color: var(--sap-blue); }
+  .kpi-sub { font-size: 11px; color: var(--neutral); margin-top: 6px; }
+
+  /* Chart grid */
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  .chart-card {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 20px 22px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+  }
+  .chart-card.wide {
+    grid-column: 1 / -1;
+  }
+  .chart-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--sap-dark);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .chart-title .pill {
+    font-size: 10px;
+    font-weight: 400;
+    background: #eaf3ff;
+    color: var(--sap-blue);
+    padding: 2px 8px;
+    border-radius: 10px;
+  }
+  canvas { width: 100% !important; }
+
+  /* Tables */
+  .table-section {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 20px 22px;
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    margin-bottom: 24px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    background: var(--sap-light);
+    color: var(--sap-dark);
+    font-weight: 600;
+    text-align: left;
+    padding: 9px 12px;
+    border-bottom: 2px solid var(--border);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  td { padding: 9px 12px; border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f7f9fb; }
+  .chip {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .chip.high { background: #fdf0f0; color: var(--danger); }
+  .chip.med  { background: #fff4ec; color: var(--warn); }
+  .chip.low  { background: #f0faf4; color: var(--ok); }
+
+  /* Two col lower */
+  .lower-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  footer {
+    text-align: center;
+    color: var(--neutral);
+    font-size: 11px;
+    padding: 16px;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div style="display:flex;align-items:center;gap:20px;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 30" width="72" height="36" aria-label="SAP Logo">
+      <rect width="60" height="30" rx="3" fill="#ffffff"/>
+      <text x="50%" y="22" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="20" fill="#0070f2" letter-spacing="-0.5">SAP</text>
+    </svg>
+    <div style="width:1px;height:36px;background:rgba(255,255,255,0.25);"></div>
+    <div>
+      <h1>CCB Backlog Trend Dashboard</h1>
+      <div class="sub">VAA Backdated Termination Monitoring Report &nbsp;|&nbsp; Reporting Date: 31 March 2026</div>
+    </div>
+  </div>
+  <span class="badge">Q1 2026 Final</span>
+</header>
+
+<div class="container">
+
+  <!-- KPI Cards -->
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-label">Total Backdated TAs (Q1-2026)</div>
+      <div class="kpi-value red">562</div>
+      <div class="kpi-sub">of 3,693 total &nbsp;·&nbsp; <strong>15.2%</strong> late rate</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">CCB Overstatement — Peak Quarter</div>
+      <div class="kpi-value warn">$18.03M</div>
+      <div class="kpi-sub">Q1-2024 peak &nbsp;·&nbsp; Q1-2026: $3.62M</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">TA Completed After Auto Renewal Booking (Q1-2026)</div>
+      <div class="kpi-value warn">919</div>
+      <div class="kpi-sub">24.9% of Q1-2026 total TAs (3,693)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">CCB Overstatement (Q1-2026)</div>
+      <div class="kpi-value blue">$3.62M</div>
+      <div class="kpi-sub">CCB overstatement per Summary tab</div>
+    </div>
+  </div>
+
+  <!-- Main trend chart -->
+  <div class="charts-grid">
+    <div class="chart-card wide">
+      <div class="chart-title">
+        Quarterly CCB Backlog Trend: Late Terminations & CCB Overstatement
+        <span class="pill">Q1-2023 → Q1-2026</span>
+      </div>
+      <canvas id="trendChart" height="100"></canvas>
+    </div>
+  </div>
+
+  <!-- Two charts side by side -->
+  <div class="charts-grid">
+    <div class="chart-card">
+      <div class="chart-title">Late % Rate by Quarter</div>
+      <canvas id="lateRateChart" height="180"></canvas>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Total vs On-Time vs Late Terminations</div>
+      <canvas id="stackedBar" height="180"></canvas>
+    </div>
+  </div>
+
+  <!-- Regional + Reason -->
+  <div class="lower-grid">
+    <div class="chart-card">
+      <div class="chart-title">Backdated TAs by Region (Q1-2023 – Q1-2026)</div>
+      <canvas id="regionChart" height="200"></canvas>
+    </div>
+    <div class="chart-card">
+      <div class="chart-title">Top Termination Risk Reasons</div>
+      <canvas id="reasonChart" height="200"></canvas>
+    </div>
+  </div>
+
+  <!-- Q4-2022 Monthly CCB Overstatement -->
+  <div class="charts-grid">
+    <div class="chart-card wide">
+      <div class="chart-title">
+        CCB Overstatement Intra-Quarter Breakdown
+        <span class="pill">Q3-2025 · Q4-2025 · Q1-2026</span>
+      </div>
+      <canvas id="monthlyChart" height="70"></canvas>
+    </div>
+  </div>
+
+  <!-- Summary table -->
+  <div class="table-section">
+    <div class="chart-title">Quarterly Summary Table</div>
+    <table>
+      <thead>
+        <tr>
+          <th>Quarter</th>
+          <th>Total TAs</th>
+          <th>On Time</th>
+          <th>Customer Late</th>
+          <th>Late Rate</th>
+          <th>CCB Overstatement</th>
+          <th>Risk Level</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Q1-2023</strong></td>
+          <td>1,211</td>
+          <td>1,097</td>
+          <td>114</td>
+          <td>9.4%</td>
+          <td>$5.34M</td>
+          <td><span class="chip low">LOW</span></td>
+        </tr>
+        <tr>
+          <td><strong>Q2-2023</strong></td>
+          <td>1,304</td>
+          <td>1,203</td>
+          <td>101</td>
+          <td>7.7%</td>
+          <td>$3.05M</td>
+          <td><span class="chip low">LOW</span></td>
+        </tr>
+        <tr>
+          <td><strong>Q3-2023</strong></td>
+          <td>1,435</td>
+          <td>1,304</td>
+          <td>131</td>
+          <td>9.1%</td>
+          <td>$4.03M</td>
+          <td><span class="chip low">LOW</span></td>
+        </tr>
+        <tr>
+          <td><strong>Q4-2023</strong></td>
+          <td>1,895</td>
+          <td>1,712</td>
+          <td>183</td>
+          <td>9.7%</td>
+          <td>$11.39M</td>
+          <td><span class="chip med">MEDIUM</span></td>
+        </tr>
+        <tr>
+          <td><strong>Q1-2024</strong></td>
+          <td>1,773</td>
+          <td>1,534</td>
+          <td>239</td>
+          <td>13.5%</td>
+          <td>$18.03M</td>
+          <td><span class="chip high">HIGH</span></td>
+        </tr>
+        <tr>
+          <td><strong>Q2-2024</strong></td>
+          <td>1,559</td>
+          <td>1,307</td>
+          <td>252</td>
+          <td>16.2%</td>
+          <td>$9.23M</td>
+          <td><span class="chip med">MEDIUM</span></td>
+        </tr>
+        <tr>
+          <td><strong>Q3-2024</strong></td>
+          <td>1,845</td>
+          <td>1,595</td>
+          <td>250</td>
+          <td>13.6%</td>
+          <td>$7.88M</td>
+          <td><span class="chip med">MEDIUM</span></td>
+        </tr>
+        <tr>
+          <td><strong>Q4-2024</strong></td>
+          <td>2,295</td>
+          <td>2,045</td>
+          <td>250</td>
+          <td>10.9%</td>
+          <td>$8.36M</td>
+          <td><span class="chip med">MEDIUM</span></td>
+        </tr>
+        <tr>
+          <td><strong>Q1-2025</strong></td>
+          <td>2,462</td>
+          <td>2,106</td>
+          <td>356</td>
+          <td>14.5%</td>
+          <td>$6.44M</td>
+          <td><span class="chip med">MEDIUM</span></td>
+        </tr>
+        <tr>
+          <td><strong>Q2-2025</strong></td>
+          <td>2,320</td>
+          <td>2,044</td>
+          <td>276</td>
+          <td>11.9%</td>
+          <td>$6.63M</td>
+          <td><span class="chip med">MEDIUM</span></td>
+        </tr>
+        <tr>
+          <td><strong>Q3-2025</strong></td>
+          <td>2,744</td>
+          <td>2,378</td>
+          <td>366</td>
+          <td>13.3%</td>
+          <td>$4.60M</td>
+          <td><span class="chip low">LOW</span></td>
+        </tr>
+        <tr>
+          <td><strong>Q4-2025</strong></td>
+          <td>3,294</td>
+          <td>2,864</td>
+          <td>430</td>
+          <td>13.1%</td>
+          <td>$9.26M</td>
+          <td><span class="chip med">MEDIUM</span></td>
+        </tr>
+        <tr>
+          <td><strong>Q1-2026</strong></td>
+          <td>3,693</td>
+          <td>3,131</td>
+          <td>562</td>
+          <td>15.2%</td>
+          <td>$3.62M</td>
+          <td><span class="chip low">LOW</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="font-size:11px;color:var(--neutral);margin-top:10px;">
+      Source: Summary tab — "Customer Submitted Late" (Row 10) and "CCB Overstatement Each Quarter" (Row 19). Risk level: HIGH ≥15% overstatement or peak quarter; MEDIUM $6M–$18M; LOW &lt;$6M.
+    </div>
+  </div>
+
+  <!-- Region table -->
+  <div class="lower-grid">
+    <div class="table-section" style="margin-bottom:0">
+      <div class="chart-title">Backdated TAs by Region (Q1-2023 – Q1-2026)</div>
+      <table>
+        <thead>
+          <tr><th>Region</th><th>Total</th><th>Backdated</th><th>Late Rate</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>CS Americas</td><td>7,923</td><td>198</td><td><span class="chip low">2%</span></td></tr>
+          <tr><td>CS EMEA</td><td>6,398</td><td>222</td><td><span class="chip low">3%</span></td></tr>
+          <tr><td>CS MEE</td><td>6,207</td><td>193</td><td><span class="chip low">3%</span></td></tr>
+          <tr><td>CS APAC</td><td>5,998</td><td>136</td><td><span class="chip low">2%</span></td></tr>
+          <tr><td>CS Other</td><td>2,575</td><td>66</td><td><span class="chip low">3%</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="table-section" style="margin-bottom:0">
+      <div class="chart-title">Top Termination Risk Reasons</div>
+      <table>
+        <thead>
+          <tr><th>Risk Reason</th><th>Count</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Lack of Features / Usability / Value</td><td>42</td></tr>
+          <tr><td>Shelfware (temporary need fulfilled)</td><td>38</td></tr>
+          <tr><td>Merger / Acquisition / Restructuring</td><td>27</td></tr>
+          <tr><td>Financial Distress</td><td>19</td></tr>
+          <tr><td>Shelfware (oversold)</td><td>19</td></tr>
+          <tr><td>Extraordinary Events (incl. COVID-19)</td><td>19</td></tr>
+          <tr><td>Loss of Customer Sponsor</td><td>19</td></tr>
+          <tr><td>Legacy Pricing</td><td>7</td></tr>
+          <tr><td>Poor Product Support</td><td>6</td></tr>
+          <tr><td>Consolidation on competing platform</td><td>5</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Source: FINAL_SUBMITTED_VAA Backdated Termination Monitoring Report (3.31.26) &nbsp;·&nbsp; Generated 14 May 2026 &nbsp;·&nbsp; SAP Cloud Customer Success
+</footer>
+
+<script>
+// Q1-2023 from prior detailed sheets; Q2-2023 → Q1-2026 from Summary tab
+const QUARTERS = ['Q1-2023','Q2-2023','Q3-2023','Q4-2023','Q1-2024','Q2-2024','Q3-2024','Q4-2024','Q1-2025','Q2-2025','Q3-2025','Q4-2025','Q1-2026'];
+const TOTAL    = [1006, 1304, 1435, 1895, 1773, 1559, 1845, 2295, 2462, 2320, 2744, 3294, 3693];
+const ON_TIME  = [121,  1203, 1304, 1712, 1534, 1307, 1595, 2045, 2106, 2044, 2378, 2864, 3131];
+const LATE     = [885,   101,  131,  183,  239,  252,  250,  250,  356,  276,  366,  430,  562];
+const LATE_PCT = [88.0, 7.7, 9.1, 9.7, 13.5, 16.2, 13.6, 10.9, 14.5, 11.9, 13.3, 13.1, 15.2];
+const CCB_M    = [5.34, 3.05, 4.03, 11.39, 18.03, 9.23, 7.88, 8.36, 6.44, 6.63, 4.60, 9.26, 3.62];
+
+// ── Trend chart (dual axis) ──────────────────────────────────────
+new Chart(document.getElementById('trendChart'), {
+  type: 'bar',
+  data: {
+    labels: QUARTERS,
+    datasets: [
+      {
+        type: 'bar',
+        label: 'On Time',
+        data: ON_TIME,
+        backgroundColor: '#107e3e',
+        stack: 'stack',
+        order: 2,
+      },
+      {
+        type: 'bar',
+        label: 'Backdated / Late',
+        data: LATE,
+        backgroundColor: '#bb0000',
+        stack: 'stack',
+        order: 2,
+      },
+      {
+        type: 'line',
+        label: 'CCB Overstatement ($M)',
+        data: CCB_M,
+        borderColor: '#e9730c',
+        backgroundColor: 'rgba(233,115,12,0.12)',
+        pointBackgroundColor: '#e9730c',
+        pointRadius: 6,
+        tension: 0.35,
+        yAxisID: 'y2',
+        order: 1,
+        fill: true,
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { position: 'top' },
+      tooltip: {
+        callbacks: {
+          afterLabel: ctx => ctx.dataset.yAxisID === 'y2' ? ` ($M)` : ''
+        }
+      }
+    },
+    scales: {
+      x: { stacked: true, grid: { display: false } },
+      y: {
+        stacked: true,
+        title: { display: true, text: 'Number of Termination Activities' },
+        grid: { color: '#e8ecef' }
+      },
+      y2: {
+        position: 'right',
+        title: { display: true, text: 'CCB Overstatement ($M)' },
+        grid: { drawOnChartArea: false },
+        ticks: { callback: v => '$' + v + 'M' }
+      }
+    }
+  }
+});
+
+// ── Late % rate line chart ───────────────────────────────────────
+new Chart(document.getElementById('lateRateChart'), {
+  type: 'line',
+  data: {
+    labels: QUARTERS,
+    datasets: [{
+      label: 'Late Rate (%)',
+      data: LATE_PCT,
+      borderColor: '#bb0000',
+      backgroundColor: 'rgba(187,0,0,0.08)',
+      pointBackgroundColor: LATE_PCT.map(v => v >= 80 ? '#bb0000' : v >= 50 ? '#e9730c' : '#107e3e'),
+      pointRadius: 7,
+      tension: 0.3,
+      fill: true,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      annotation: {}
+    },
+    scales: {
+      y: {
+        min: 0, max: 110,
+        ticks: { callback: v => v + '%' },
+        grid: { color: '#e8ecef' }
+      },
+      x: { grid: { display: false } }
+    }
+  }
+});
+
+// ── Stacked bar ──────────────────────────────────────────────────
+new Chart(document.getElementById('stackedBar'), {
+  type: 'bar',
+  data: {
+    labels: QUARTERS,
+    datasets: [
+      { label: 'On Time',  data: ON_TIME, backgroundColor: '#107e3e', stack: 's' },
+      { label: 'Late',     data: LATE,    backgroundColor: '#bb0000', stack: 's' },
+    ]
+  },
+  options: {
+    responsive: true,
+    plugins: { legend: { position: 'top' } },
+    scales: {
+      x: { stacked: true, grid: { display: false } },
+      y: { stacked: true, grid: { color: '#e8ecef' } }
+    }
+  }
+});
+
+// ── Region horizontal bar ────────────────────────────────────────
+const regions = ['CS Americas','CS EMEA','CS MEE','CS APAC','CS Other'];
+const regTotal  = [7923, 6398, 6207, 5998, 2575];
+const regLate   = [198, 222, 193, 136, 66];
+new Chart(document.getElementById('regionChart'), {
+  type: 'bar',
+  data: {
+    labels: regions,
+    datasets: [
+      { label: 'On Time',  data: regTotal.map((t,i)=>t-regLate[i]), backgroundColor: '#107e3e', stack: 's' },
+      { label: 'Backdated',data: regLate,  backgroundColor: '#bb0000', stack: 's' },
+    ]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    plugins: { legend: { position: 'top' } },
+    scales: {
+      x: { stacked: true, grid: { color: '#e8ecef' } },
+      y: { stacked: true, grid: { display: false } }
+    }
+  }
+});
+
+// ── Reason doughnut ──────────────────────────────────────────────
+new Chart(document.getElementById('reasonChart'), {
+  type: 'doughnut',
+  data: {
+    labels: [
+      'Lack of Features/Value',
+      'Shelfware (temp need)',
+      'M&A / Restructuring',
+      'Financial Distress',
+      'Shelfware (oversold)',
+      'Extraordinary Events',
+      'Loss of Sponsor',
+      'Other'
+    ],
+    datasets: [{
+      data: [42, 38, 27, 19, 19, 19, 19, 32],
+      backgroundColor: [
+        '#0070f2','#bb0000','#e9730c','#6a2382','#107e3e',
+        '#5b738b','#ff6600','#c0c6cb'
+      ],
+      borderWidth: 2,
+      borderColor: '#fff'
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { position: 'right', labels: { font: { size: 11 }, boxWidth: 14 } }
+    },
+    cutout: '60%'
+  }
+});
+
+// ── Intra-quarter CCB bar ────────────────────────────────────────
+new Chart(document.getElementById('monthlyChart'), {
+  type: 'bar',
+  data: {
+    labels: ['Q3-2025', 'Q4-2025', 'Q1-2026'],
+    datasets: [{
+      label: 'CCB Overstatement ($M)',
+      data: [4.60, 9.26, 3.62],
+      backgroundColor: ['#0070f2','#e9730c','#107e3e'],
+      borderRadius: 5,
+    }]
+  },
+  options: {
+    responsive: true,
+    plugins: {
+      legend: { display: false },
+      tooltip: { callbacks: { label: ctx => ' $' + ctx.parsed.y + 'M' } }
+    },
+    scales: {
+      y: {
+        ticks: { callback: v => '$' + v + 'M' },
+        grid: { color: '#e8ecef' },
+        title: { display: true, text: 'CCB Overstatement ($M)' }
+      },
+      x: { grid: { display: false } }
+    }
+  }
+});
+</script>
+</body>
+</html>
