@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Returned CRFs Report &ndash; Q2 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f6f9; color: #333; }
+  .header { background: linear-gradient(135deg, #1a3c5e 0%, #0d6efd 100%); color: white; padding: 32px 40px; }
+  .header h1 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+  .header p { opacity: 0.85; font-size: 14px; }
+  .container { max-width: 1440px; margin: 0 auto; padding: 28px 24px; }
+
+  .cards { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+  .card { background: white; border-radius: 10px; padding: 20px 24px; flex: 1; min-width: 150px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); border-top: 4px solid #0d6efd; }
+  .card.amber { border-top-color: #f59e0b; }
+  .card.purple { border-top-color: #8b5cf6; }
+  .card.green { border-top-color: #10b981; }
+  .card.red { border-top-color: #ef4444; }
+  .card-value { font-size: 36px; font-weight: 700; color: #1a3c5e; line-height: 1; }
+  .card-label { font-size: 11px; color: #666; margin-top: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  .section { background: white; border-radius: 10px; padding: 24px; margin-bottom: 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+  .section-title { font-size: 15px; font-weight: 600; color: #1a3c5e; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+
+  .breakdown-grid { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
+  .breakdown-grid .section { flex: 1; min-width: 300px; margin-bottom: 0; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: #f1f5f9; text-align: left; padding: 10px 12px; font-weight: 600; color: #555; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; white-space: nowrap; }
+  td { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; vertical-align: middle; }
+  tr:hover td { background: #f8fafc; }
+  tr:last-child td { border-bottom: none; }
+
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+  .badge.direct { background: #dbeafe; color: #1d4ed8; }
+  .badge.indirect { background: #ede9fe; color: #6d28d9; }
+  .status-badge { background: #fef3c7; color: #92400e; padding: 2px 9px; border-radius: 12px; font-size: 11px; font-weight: 600; }
+  .rf-id { font-weight: 600; color: #0d6efd; font-family: monospace; font-size: 13px; }
+
+  .search-bar { margin-bottom: 14px; }
+  .search-bar input { width: 100%; max-width: 360px; padding: 8px 14px; border: 1px solid #ddd; border-radius: 6px; font-size: 13px; outline: none; }
+  .search-bar input:focus { border-color: #0d6efd; box-shadow: 0 0 0 3px rgba(13,110,253,0.12); }
+
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
+  .bar-label { width: 200px; text-align: right; color: #555; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; flex-shrink: 0; }
+  .bar-track { flex: 1; background: #f1f5f9; border-radius: 4px; height: 20px; min-width: 60px; }
+  .bar-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 8px; color: white; font-size: 11px; font-weight: 700; min-width: 28px; }
+  .bar-fill.blue { background: #0d6efd; }
+  .bar-fill.amber { background: #f59e0b; }
+
+  .table-wrap { overflow-x: auto; }
+  .row-count { padding-top: 10px; font-size: 12px; color: #888; }
+  .footer { text-align: center; color: #aaa; font-size: 12px; padding: 24px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>Returned Customer Request Forms &mdash; Q2 2026</h1>
+  <p>Report generated: 2026-05-19 &nbsp;&bull;&nbsp; Source: Returned_CRFs_Q226.xlsx &nbsp;&bull;&nbsp; Status filter: <span class="status-badge">Back to Requestor</span></p>
+</div>
+
+<div class="container">
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-value">138</div>
+      <div class="card-label">Total Returned CRFs</div>
+    </div>
+    <div class="card amber">
+      <div class="card-value">89</div>
+      <div class="card-label">Direct Terminations</div>
+    </div>
+    <div class="card purple">
+      <div class="card-value">49</div>
+      <div class="card-label">Indirect Terminations</div>
+    </div>
+    <div class="card green">
+      <div class="card-value">36</div>
+      <div class="card-label">Sales Organisations</div>
+    </div>
+    <div class="card red">
+      <div class="card-value">105</div>
+      <div class="card-label">Unique Requestors</div>
+    </div>
+  </div>
+
+  <div class="breakdown-grid">
+    <div class="section">
+      <div class="section-title">Volume by Approval Unit</div>
+      <div class="bar-row"><div class="bar-label" title="CUSTOMERTERMINATIONREQUESTS@SAP.COM">CUSTOMERTERMINATIONREQUESTS</div><div class="bar-track"><div class="bar-fill blue" style="width:44%">61</div></div></div>
+<div class="bar-row"><div class="bar-label" title="PSC.TERMINATIONS.CLOUD@SAP.COM">PSC.TERMINATIONS.CLOUD</div><div class="bar-track"><div class="bar-fill blue" style="width:16%">22</div></div></div>
+<div class="bar-row"><div class="bar-label" title="GCF_PSC_EMEA@SAP.COM">GCF_PSC_EMEA</div><div class="bar-track"><div class="bar-fill blue" style="width:15%">21</div></div></div>
+<div class="bar-row"><div class="bar-label" title="GCF_PSC_AMERICAS@SAP.COM">GCF_PSC_AMERICAS</div><div class="bar-track"><div class="bar-fill blue" style="width:11%">15</div></div></div>
+<div class="bar-row"><div class="bar-label" title="GCF_PSC_MEE@SAP.COM">GCF_PSC_MEE</div><div class="bar-track"><div class="bar-fill blue" style="width:9%">12</div></div></div>
+<div class="bar-row"><div class="bar-label" title="GCF_PSC_APJ_GC@SAP.COM">GCF_PSC_APJ_GC</div><div class="bar-track"><div class="bar-fill blue" style="width:5%">7</div></div></div>
+    </div>
+    <div class="section">
+      <div class="section-title">Volume by Sales Organisation (Top 10)</div>
+      <div class="bar-row"><div class="bar-label" title="SAP USA">SAP USA</div><div class="bar-track"><div class="bar-fill amber" style="width:18%">25</div></div></div>
+<div class="bar-row"><div class="bar-label" title="SAP Ireland (Global)">SAP Ireland (Global)</div><div class="bar-track"><div class="bar-fill amber" style="width:15%">21</div></div></div>
+<div class="bar-row"><div class="bar-label" title="SAP GERMANY">SAP GERMANY</div><div class="bar-track"><div class="bar-fill amber" style="width:10%">14</div></div></div>
+<div class="bar-row"><div class="bar-label" title="SAP M East+N Africa">SAP M East+N Africa</div><div class="bar-track"><div class="bar-fill amber" style="width:7%">9</div></div></div>
+<div class="bar-row"><div class="bar-label" title="SAP France">SAP France</div><div class="bar-track"><div class="bar-fill amber" style="width:6%">8</div></div></div>
+<div class="bar-row"><div class="bar-label" title="SAP UK Limited">SAP UK Limited</div><div class="bar-track"><div class="bar-fill amber" style="width:5%">7</div></div></div>
+<div class="bar-row"><div class="bar-label" title="SAP Canada">SAP Canada</div><div class="bar-track"><div class="bar-fill amber" style="width:4%">5</div></div></div>
+<div class="bar-row"><div class="bar-label" title="SAP India">SAP India</div><div class="bar-track"><div class="bar-fill amber" style="width:3%">4</div></div></div>
+<div class="bar-row"><div class="bar-label" title="SAP SE">SAP SE</div><div class="bar-track"><div class="bar-fill amber" style="width:3%">4</div></div></div>
+<div class="bar-row"><div class="bar-label" title="SAP Austria">SAP Austria</div><div class="bar-track"><div class="bar-fill amber" style="width:2%">3</div></div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">All Returned Request Forms (138 records)</div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search by customer, requestor, ID, sales org..." onkeyup="filterTable()">
+    </div>
+    <div class="table-wrap">
+      <table id="mainTable">
+        <thead>
+          <tr>
+            <th>Request Form ID</th>
+            <th>Type</th>
+            <th>Created Date</th>
+            <th>Last Updated</th>
+            <th>Customer Name</th>
+            <th>ERP Customer #</th>
+            <th>Sales Organisation</th>
+            <th>Requestor</th>
+            <th>Approval Unit</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <tr><td class="rf-id">5000323994</td><td><span class="badge direct">Direct</span></td><td>2026-05-19</td><td>2026-05-19</td><td>CPI Europe AG</td><td>0000969284</td><td>SAP Austria</td><td>C5402044</td><td>GCF_PSC_MEE@SAP.COM</td></tr>
+<tr><td class="rf-id">5000323948</td><td><span class="badge direct">Direct</span></td><td>2026-05-19</td><td>2026-05-19</td><td>National Central Cooling Company PJ</td><td>0001742094</td><td>SAP M East+N Africa</td><td>I758534</td><td>GCF_PSC_EMEA@SAP.COM</td></tr>
+<tr><td class="rf-id">5000323875</td><td><span class="badge direct">Direct</span></td><td>2026-05-19</td><td>2026-05-19</td><td>Polo Ralph Lauren</td><td>0000681760</td><td>SAP USA</td><td>I816932</td><td>GCF_PSC_AMERICAS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000323767</td><td><span class="badge indirect">Indirect</span></td><td>2026-05-18</td><td>2026-05-19</td><td>Sol de Janeiro USA Inc</td><td>0002971214</td><td>SAP USA</td><td>I574233</td><td>GCF_PSC_AMERICAS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000323747</td><td><span class="badge direct">Direct</span></td><td>2026-05-18</td><td>2026-05-18</td><td>INTERNATIONAL CAPITAL TRADING LLC</td><td>0002054490</td><td>SAP M East+N Africa</td><td>I511649</td><td>GCF_PSC_EMEA@SAP.COM</td></tr>
+<tr><td class="rf-id">5000323501</td><td><span class="badge direct">Direct</span></td><td>2026-05-13</td><td>2026-05-14</td><td>TIRLÁN LIMITED</td><td>0001414755</td><td>SAP Ireland (Local)</td><td>I758394</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000323480</td><td><span class="badge direct">Direct</span></td><td>2026-05-13</td><td>2026-05-15</td><td>TIRLAN SUPPORT SERVICES  LIMITED</td><td>0002965678</td><td>SAP Ireland</td><td>I758394</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000323409</td><td><span class="badge indirect">Indirect</span></td><td>2026-05-13</td><td>2026-05-18</td><td>Shantilal C. Mehta</td><td>0000888992</td><td>SAP India</td><td>I562782</td><td>GCF_PSC_APJ_GC@SAP.COM</td></tr>
+<tr><td class="rf-id">5000323386</td><td><span class="badge direct">Direct</span></td><td>2026-05-13</td><td>2026-05-14</td><td>Brigade Enterprises Ltd</td><td>0000830473</td><td>SAP India</td><td>I537335</td><td>GCF_PSC_APJ_GC@SAP.COM</td></tr>
+<tr><td class="rf-id">5000323339</td><td><span class="badge direct">Direct</span></td><td>2026-05-13</td><td>2026-05-14</td><td>ESCUELA DE HOSTELERIA EUROPEA</td><td>0003026767</td><td>SAP Spain SA</td><td>I774737</td><td>GCF_PSC_EMEA@SAP.COM</td></tr>
+<tr><td class="rf-id">5000323307</td><td><span class="badge direct">Direct</span></td><td>2026-05-13</td><td>2026-05-13</td><td>Sydney Water Corporation</td><td>0000345205</td><td>SAP Australia</td><td>I566331</td><td>GCF_PSC_APJ_GC@SAP.COM</td></tr>
+<tr><td class="rf-id">5000323285</td><td><span class="badge direct">Direct</span></td><td>2026-05-13</td><td>2026-05-13</td><td>Discovery Parks Holdings Pty Limite</td><td>0002143115</td><td>SAP Australia</td><td>I547946</td><td>GCF_PSC_APJ_GC@SAP.COM</td></tr>
+<tr><td class="rf-id">5000323296</td><td><span class="badge indirect">Indirect</span></td><td>2026-05-12</td><td>2026-05-14</td><td>Phenom People, Inc.</td><td>0001903687</td><td>SAP Ireland (Global)</td><td>I776087</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000323276</td><td><span class="badge indirect">Indirect</span></td><td>2026-05-12</td><td>2026-05-15</td><td>Xmarket Servicos de Aplicacao e de</td><td>0002081582</td><td>SAP Ireland (Global)</td><td>I776087</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000323063</td><td><span class="badge direct">Direct</span></td><td>2026-05-11</td><td>2026-05-19</td><td>Sobeys Capital Incorporated</td><td>0000236446</td><td>SAP Canada</td><td>I764485</td><td>GCF_PSC_AMERICAS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000323033</td><td><span class="badge direct">Direct</span></td><td>2026-05-11</td><td>2026-05-13</td><td>KCT Data, s.r.o.</td><td>0000411017</td><td>SAP GERMANY</td><td>I768260</td><td>GCF_PSC_MEE@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322968</td><td><span class="badge indirect">Indirect</span></td><td>2026-05-11</td><td>2026-05-12</td><td>ECOVADIS</td><td>0001168067</td><td>SAP Ireland (Global)</td><td>I776087</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322957</td><td><span class="badge direct">Direct</span></td><td>2026-05-11</td><td>2026-05-13</td><td>Dicebridge Training GmbH</td><td>0002012411</td><td>SAP GERMANY</td><td>I526438</td><td>GCF_PSC_MEE@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322936</td><td><span class="badge indirect">Indirect</span></td><td>2026-05-11</td><td>2026-05-19</td><td>Nirvana Travel &amp; Tourism LLC</td><td>0001274250</td><td>SAP M East+N Africa</td><td>I513331</td><td>GCF_PSC_EMEA@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322964</td><td><span class="badge direct">Direct</span></td><td>2026-05-10</td><td>2026-05-13</td><td>Betagro Public Co.,Ltd.</td><td>0000400418</td><td>SAP Thailand</td><td>I072700</td><td>GCF_PSC_APJ_GC@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322827</td><td><span class="badge direct">Direct</span></td><td>2026-05-08</td><td>2026-05-08</td><td>Alkem Laboratories Ltd</td><td>0000879813</td><td>SAP India</td><td>I756329</td><td>GCF_PSC_APJ_GC@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322870</td><td><span class="badge direct">Direct</span></td><td>2026-05-07</td><td>2026-05-11</td><td>ZEAG Energie AG</td><td>0000028452</td><td>SAP GERMANY</td><td>I747478</td><td>GCF_PSC_MEE@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322699</td><td><span class="badge indirect">Indirect</span></td><td>2026-05-07</td><td>2026-05-12</td><td>CERM Business Solutions (Pvt) Ltd.</td><td>0001864887</td><td>SAP SW &amp; Servi WLL</td><td>I351313</td><td>GCF_PSC_EMEA@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322750</td><td><span class="badge direct">Direct</span></td><td>2026-05-06</td><td>2026-05-06</td><td>The Procter &amp; Gamble Company</td><td>0000027345</td><td>SAP USA</td><td>I520902</td><td>GCF_PSC_AMERICAS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322656</td><td><span class="badge direct">Direct</span></td><td>2026-05-06</td><td>2026-05-06</td><td>HP Inc.</td><td>0000034278</td><td>SAP USA</td><td>I852972</td><td>GCF_PSC_AMERICAS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322609</td><td><span class="badge indirect">Indirect</span></td><td>2026-05-06</td><td>2026-05-12</td><td>PROLOGA GmbH</td><td>0000667334</td><td>SAP Ireland (Global)</td><td>I776087</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322554</td><td><span class="badge indirect">Indirect</span></td><td>2026-05-05</td><td>2026-05-05</td><td>EPI-USE LIMITED</td><td>0001071006</td><td>SAP Ireland (Global)</td><td>I776087</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322540</td><td><span class="badge direct">Direct</span></td><td>2026-05-05</td><td>2026-05-05</td><td>SIZEWELL C LIMITED</td><td>0002305187</td><td>SAP UK Limited</td><td>I766932</td><td>GCF_PSC_EMEA@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322504</td><td><span class="badge indirect">Indirect</span></td><td>2026-05-05</td><td>2026-05-05</td><td>EPI-USE LIMITED</td><td>0001071006</td><td>SAP Ireland (Global)</td><td>I776087</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322484</td><td><span class="badge indirect">Indirect</span></td><td>2026-05-05</td><td>2026-05-05</td><td>EPI-USE LIMITED</td><td>0001071006</td><td>SAP Ireland (Global)</td><td>I776087</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322476</td><td><span class="badge indirect">Indirect</span></td><td>2026-05-05</td><td>2026-05-05</td><td>High Company LLC</td><td>0000346577</td><td>SAP USA</td><td>I848173</td><td>GCF_PSC_AMERICAS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322465</td><td><span class="badge indirect">Indirect</span></td><td>2026-05-05</td><td>2026-05-05</td><td>EPI-USE LIMITED</td><td>0001071006</td><td>SAP Ireland (Global)</td><td>I776087</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322451</td><td><span class="badge indirect">Indirect</span></td><td>2026-05-05</td><td>2026-05-14</td><td>INNOTHERA CORPORATE SERVICES</td><td>0001003881</td><td>SAP France</td><td>I507730</td><td>GCF_PSC_EMEA@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322389</td><td><span class="badge direct">Direct</span></td><td>2026-05-05</td><td>2026-05-18</td><td>ALTEA UP S.r.l.</td><td>0001221174</td><td>SAP Italia Spa</td><td>I583849</td><td>GCF_PSC_EMEA@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322145</td><td><span class="badge direct">Direct</span></td><td>2026-05-01</td><td>2026-05-04</td><td>MUFG Securities EMEA plc</td><td>0001045792</td><td>SAP SE</td><td>I741806</td><td>GCF_PSC_MEE@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322124</td><td><span class="badge direct">Direct</span></td><td>2026-05-01</td><td>2026-05-04</td><td>Textron Inc.</td><td>0000208366</td><td>SAP USA</td><td>I536114</td><td>GCF_PSC_AMERICAS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322104</td><td><span class="badge direct">Direct</span></td><td>2026-05-01</td><td>2026-05-04</td><td>Ulta Salon, Cosmetics &amp; Fragrance,</td><td>0000337605</td><td>SAP USA</td><td>I767039</td><td>GCF_PSC_AMERICAS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322143</td><td><span class="badge direct">Direct</span></td><td>2026-04-30</td><td>2026-05-10</td><td>The Corporation of the City of</td><td>0001632602</td><td>SAP Canada</td><td>I819419</td><td>GCF_PSC_AMERICAS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322131</td><td><span class="badge direct">Direct</span></td><td>2026-04-30</td><td>2026-05-01</td><td>FORVIS MAZARS LLP</td><td>0001495295</td><td>SAP UK Limited</td><td>I547956</td><td>GCF_PSC_EMEA@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322092</td><td><span class="badge direct">Direct</span></td><td>2026-04-30</td><td>2026-05-04</td><td>Tryg Forsikring A/S</td><td>0000149805</td><td>SAP Denmark</td><td>I766188</td><td>PSC.TERMINATIONS.CLOUD@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322084</td><td><span class="badge direct">Direct</span></td><td>2026-04-30</td><td>2026-05-12</td><td>Civil Service Commission</td><td>0001232737</td><td>SAP M East+N Africa</td><td>I560189</td><td>PSC.TERMINATIONS.CLOUD@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322081</td><td><span class="badge direct">Direct</span></td><td>2026-04-30</td><td>2026-05-04</td><td>4 Homes FZCO</td><td>0001208896</td><td>SAP M East+N Africa</td><td>I061279</td><td>PSC.TERMINATIONS.CLOUD@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322022</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-30</td><td>2026-05-09</td><td>Tenx Software Foundations LLC</td><td>0002475556</td><td>SAP Ireland (Global)</td><td>I776087</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321996</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-30</td><td>2026-05-09</td><td>Tenx Software Foundations LLC</td><td>0002475556</td><td>SAP Ireland (Global)</td><td>I776087</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321983</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-30</td><td>2026-05-09</td><td>Tenx Software Foundations LLC</td><td>0002475556</td><td>SAP Ireland (Global)</td><td>I776087</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321945</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-30</td><td>2026-05-09</td><td>PEOPLEDOC UK LTD</td><td>0001706326</td><td>SAP Ireland (Global)</td><td>I776087</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000322011</td><td><span class="badge direct">Direct</span></td><td>2026-04-29</td><td>2026-05-18</td><td>Lexmark International Inc.</td><td>0000304413</td><td>SAP USA</td><td>I871456</td><td>GCF_PSC_AMERICAS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321995</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-29</td><td>2026-05-04</td><td>AB Consulting Group Tanácsadó és</td><td>0000823665</td><td>SAP Hungary Kft.</td><td>I318637</td><td>PSC.TERMINATIONS.CLOUD@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321966</td><td><span class="badge direct">Direct</span></td><td>2026-04-29</td><td>2026-05-18</td><td>Starbucks</td><td>0001056142</td><td>SAP USA</td><td>I546632</td><td>PSC.TERMINATIONS.CLOUD@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321964</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-29</td><td>2026-05-01</td><td>SIA Clarity Labs</td><td>0001338538</td><td>SAP Latvia</td><td>C5383863</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321863</td><td><span class="badge direct">Direct</span></td><td>2026-04-29</td><td>2026-05-05</td><td>Training System Architects</td><td>0001897673</td><td>SAP GERMANY</td><td>I065438</td><td>GCF_PSC_MEE@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321765</td><td><span class="badge direct">Direct</span></td><td>2026-04-28</td><td>2026-05-11</td><td>CERM Business Solutions (Pvt) Ltd.</td><td>0001879842</td><td>SAP SW &amp; Servi WLL</td><td>I351313</td><td>GCF_PSC_EMEA@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321754</td><td><span class="badge direct">Direct</span></td><td>2026-04-28</td><td>2026-05-05</td><td>Captrain Deutschland GmbH</td><td>0000966028</td><td>SAP GERMANY</td><td>I532632</td><td>PSC.TERMINATIONS.CLOUD@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321739</td><td><span class="badge direct">Direct</span></td><td>2026-04-28</td><td>2026-04-29</td><td>Geidea</td><td>0001859394</td><td>SAP Saudi SW Trading</td><td>I758047</td><td>PSC.TERMINATIONS.CLOUD@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321703</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-27</td><td>2026-05-09</td><td>Paradox, Inc.</td><td>0001927646</td><td>SAP Ireland (Global)</td><td>I776087</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321681</td><td><span class="badge direct">Direct</span></td><td>2026-04-27</td><td>2026-05-06</td><td>State Oil Ltd</td><td>0001394148</td><td>SAP UK Limited</td><td>I766932</td><td>PSC.TERMINATIONS.CLOUD@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321665</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-27</td><td>2026-05-05</td><td>SNCF RESEAU</td><td>0001961787</td><td>SAP France</td><td>I764086</td><td>PSC.TERMINATIONS.CLOUD@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321644</td><td><span class="badge direct">Direct</span></td><td>2026-04-27</td><td>2026-05-06</td><td>State Oil Ltd</td><td>0001394148</td><td>SAP UK Limited</td><td>I766932</td><td>PSC.TERMINATIONS.CLOUD@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321618</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-27</td><td>2026-05-09</td><td>Paradox, Inc.</td><td>0001927646</td><td>SAP Ireland (Global)</td><td>I776087</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321614</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-27</td><td>2026-04-29</td><td>Prime World International Holdings</td><td>0000878596</td><td>SAP SE</td><td>I307684</td><td>PSC.TERMINATIONS.CLOUD@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321606</td><td><span class="badge direct">Direct</span></td><td>2026-04-27</td><td>2026-05-13</td><td>INGENICO GROUP</td><td>0000925943</td><td>SAP France</td><td>I349650</td><td>GCF_PSC_EMEA@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321599</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-27</td><td>2026-05-05</td><td>The Press Association Ltd.</td><td>0002923229</td><td>SAP UK Limited</td><td>I502031</td><td>GCF_PSC_EMEA@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321597</td><td><span class="badge direct">Direct</span></td><td>2026-04-27</td><td>2026-04-29</td><td>Vantiva SA</td><td>0000027937</td><td>SAP France</td><td>I751326</td><td>PSC.TERMINATIONS.CLOUD@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321584</td><td><span class="badge direct">Direct</span></td><td>2026-04-27</td><td>2026-05-04</td><td>Jotna Nigeria Limited</td><td>0001416599</td><td>SAP WEST Afr.(NG)</td><td>I561514</td><td>PSC.TERMINATIONS.CLOUD@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321579</td><td><span class="badge direct">Direct</span></td><td>2026-04-27</td><td>2026-05-05</td><td>Culligan International Company</td><td>0001733864</td><td>SAP USA</td><td>I836180</td><td>GCF_PSC_AMERICAS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321482</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-24</td><td>2026-05-13</td><td>99999 Informatika Kft.</td><td>0000823665</td><td>SAP Hungary Kft.</td><td>I749508</td><td>GCF_PSC_EMEA@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321407</td><td><span class="badge direct">Direct</span></td><td>2026-04-24</td><td>2026-04-28</td><td>CARL INTERNATIONAL</td><td>0000953509</td><td>SAP France</td><td>C5376820</td><td>PSC.TERMINATIONS.CLOUD@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321431</td><td><span class="badge direct">Direct</span></td><td>2026-04-23</td><td>2026-05-06</td><td>Westfalen AG</td><td>0000028677</td><td>SAP GERMANY</td><td>I548876</td><td>PSC.TERMINATIONS.CLOUD@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321412</td><td><span class="badge direct">Direct</span></td><td>2026-04-23</td><td>2026-05-08</td><td>Westfalen AG</td><td>0000028677</td><td>SAP GERMANY</td><td>I548876</td><td>PSC.TERMINATIONS.CLOUD@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321395</td><td><span class="badge direct">Direct</span></td><td>2026-04-23</td><td>2026-05-06</td><td>Westfalen AG</td><td>0000028677</td><td>SAP GERMANY</td><td>I548876</td><td>PSC.TERMINATIONS.CLOUD@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321358</td><td><span class="badge direct">Direct</span></td><td>2026-04-23</td><td>2026-05-04</td><td>Paragon 28, Inc.</td><td>0001859307</td><td>SAP USA</td><td>I535806</td><td>PSC.TERMINATIONS.CLOUD@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321332</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-23</td><td>2026-04-27</td><td>Avalara, Inc.</td><td>0001411632</td><td>SAP Ireland (Global)</td><td>I776087</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321275</td><td><span class="badge direct">Direct</span></td><td>2026-04-22</td><td>2026-04-30</td><td>Thales DIS CPL UK LTD</td><td>0001816533</td><td>SAP UK Limited</td><td>I338360</td><td>PSC.TERMINATIONS.CLOUD@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321163</td><td><span class="badge direct">Direct</span></td><td>2026-04-21</td><td>2026-05-13</td><td>Rosneft Deutschland GmbH</td><td>0001688806</td><td>SAP GERMANY</td><td>I759145</td><td>GCF_PSC_MEE@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321134</td><td><span class="badge direct">Direct</span></td><td>2026-04-21</td><td>2026-05-15</td><td>Raied El Hack</td><td>0040017532</td><td>SAP UK Limited</td><td>C5411709</td><td>PSC.TERMINATIONS.CLOUD@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321095</td><td><span class="badge direct">Direct</span></td><td>2026-04-21</td><td>2026-04-24</td><td>DWS Group GmbH &amp; Co. KGaA</td><td>0002482494</td><td>SAP GERMANY</td><td>I583395</td><td>PSC.TERMINATIONS.CLOUD@SAP.COM</td></tr>
+<tr><td class="rf-id">5000321061</td><td><span class="badge direct">Direct</span></td><td>2026-04-20</td><td>2026-04-24</td><td>GRIFOLS, S.A.</td><td>0000151891</td><td>SAP Spain SA</td><td>I341391</td><td>GCF_PSC_EMEA@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320998</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-20</td><td>2026-05-12</td><td>The Descartes Systems Group Inc.</td><td>0000318473</td><td>SAP Canada</td><td>I584829</td><td>GCF_PSC_AMERICAS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320982</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-20</td><td>2026-05-05</td><td>AB Consulting Group Tanácsadó és</td><td>0000344220</td><td>SAP Hungary Kft.</td><td>I356556</td><td>GCF_PSC_MEE@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320967</td><td><span class="badge direct">Direct</span></td><td>2026-04-20</td><td>2026-04-20</td><td>Ulta Salon, Cosmetics &amp; Fragrance,</td><td>0000337605</td><td>SAP USA</td><td>I767039</td><td>GCF_PSC_AMERICAS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320937</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-20</td><td>2026-04-27</td><td>ALTEA UP S.r.l.</td><td>0001221174</td><td>SAP Italia Spa</td><td>I583849</td><td>GCF_PSC_EMEA@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320839</td><td><span class="badge direct">Direct</span></td><td>2026-04-17</td><td>2026-05-18</td><td>Incyte Corporation</td><td>0001585780</td><td>Ariba Inc.</td><td>I854010</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320838</td><td><span class="badge direct">Direct</span></td><td>2026-04-17</td><td>2026-04-30</td><td>The Water Works Board</td><td>0000529999</td><td>SAP USA</td><td>I753121</td><td>GCF_PSC_AMERICAS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320805</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-17</td><td>2026-05-05</td><td>Cellfie Mobile LLC</td><td>0002499217</td><td>SAP Austria</td><td>I764145</td><td>GCF_PSC_MEE@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320758</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-16</td><td>2026-04-28</td><td>Telekom Deutschland GmbH</td><td>0000862585</td><td>SAP GERMANY</td><td>I771399</td><td>GCF_PSC_MEE@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320733</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-16</td><td>2026-04-21</td><td>Kenya Airports Authority</td><td>0000924770</td><td>SAP East Africa Ltd</td><td>I567094</td><td>GCF_PSC_EMEA@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320713</td><td><span class="badge direct">Direct</span></td><td>2026-04-16</td><td>2026-04-27</td><td>KTM AG</td><td>0000020947</td><td>SAP Austria</td><td>I534355</td><td>GCF_PSC_MEE@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320684</td><td><span class="badge direct">Direct</span></td><td>2026-04-16</td><td>2026-05-07</td><td>POLO Motorrad und Sportswear GmbH</td><td>0002300789</td><td>SAP GERMANY</td><td>I752430</td><td>GCF_PSC_MEE@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320676</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-16</td><td>2026-05-11</td><td>Birla Estates Private Limited</td><td>0001546423</td><td>SAP India</td><td>I071656</td><td>GCF_PSC_APJ_GC@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320612</td><td><span class="badge direct">Direct</span></td><td>2026-04-15</td><td>2026-05-05</td><td>GroupXen</td><td>0002761920</td><td>SAP M East+N Africa</td><td>I746084</td><td>GCF_PSC_EMEA@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320593</td><td><span class="badge direct">Direct</span></td><td>2026-04-15</td><td>2026-04-20</td><td>METITO UTILITIES LLC</td><td>0003070551</td><td>SAP M East+N Africa</td><td>I562135</td><td>GCF_PSC_EMEA@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320574</td><td><span class="badge direct">Direct</span></td><td>2026-04-15</td><td>2026-04-20</td><td>EBP INFORMATIQUE</td><td>0000911352</td><td>SAP France</td><td>I563947</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320567</td><td><span class="badge direct">Direct</span></td><td>2026-04-15</td><td>2026-04-26</td><td>GroupXen</td><td>0002761920</td><td>SAP M East+N Africa</td><td>I746084</td><td>GCF_PSC_EMEA@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320549</td><td><span class="badge direct">Direct</span></td><td>2026-04-15</td><td>2026-04-17</td><td>Advanced Assembly Materials</td><td>0002321964</td><td>SAP Hong Kong</td><td>I742724</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320536</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-15</td><td>2026-04-24</td><td>GroupXen</td><td>0002761920</td><td>SAP M East+N Africa</td><td>I746084</td><td>GCF_PSC_EMEA@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320489</td><td><span class="badge direct">Direct</span></td><td>2026-04-15</td><td>2026-05-11</td><td>COOP ATLANTIQUE</td><td>0000463065</td><td>SAP France</td><td>I518211</td><td>GCF_PSC_EMEA@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320528</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-14</td><td>2026-04-15</td><td>EPI-USE LIMITED</td><td>0001071006</td><td>SAP Ireland (Global)</td><td>I776087</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320525</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-14</td><td>2026-04-15</td><td>EPI-USE LIMITED</td><td>0001071006</td><td>SAP Ireland (Global)</td><td>I776087</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320523</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-14</td><td>2026-04-15</td><td>EPI-USE LIMITED</td><td>0001071006</td><td>SAP Ireland (Global)</td><td>I776087</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320511</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-14</td><td>2026-04-20</td><td>ADB Safegate BV</td><td>0001261524</td><td>NV SAP Belgium SA</td><td>I339391</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320499</td><td><span class="badge direct">Direct</span></td><td>2026-04-14</td><td>2026-04-14</td><td>Celanese International Corporation</td><td>0000036089</td><td>SAP USA</td><td>I585426</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320482</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-14</td><td>2026-05-11</td><td>Answerthink, Inc.</td><td>0000607420</td><td>SAP USA</td><td>I866456</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320469</td><td><span class="badge direct">Direct</span></td><td>2026-04-14</td><td>2026-04-17</td><td>Scotiabank Chile</td><td>0001246964</td><td>SAP USA</td><td>I752190</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320458</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-14</td><td>2026-04-15</td><td>EPI-USE LIMITED</td><td>0001071006</td><td>SAP Ireland (Global)</td><td>I776087</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320438</td><td><span class="badge direct">Direct</span></td><td>2026-04-14</td><td>2026-05-19</td><td>Water Utilities Corporation</td><td>0000129663</td><td>SAP Rest of Africa</td><td>I567131</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320391</td><td><span class="badge direct">Direct</span></td><td>2026-04-13</td><td>2026-04-24</td><td>Carestream Health Inc.</td><td>0000897218</td><td>SAP USA</td><td>I338108</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320383</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-13</td><td>2026-04-15</td><td>EPI-USE LIMITED</td><td>0001071006</td><td>SAP Ireland (Global)</td><td>I776087</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320312</td><td><span class="badge direct">Direct</span></td><td>2026-04-13</td><td>2026-04-27</td><td>COMPANIA CANARIA DE PIENSOS SA</td><td>0001644637</td><td>SAP Spain SA</td><td>I584263</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320227</td><td><span class="badge direct">Direct</span></td><td>2026-04-12</td><td>2026-05-18</td><td>CNGR Advanced Material Co., Ltd.</td><td>0002417399</td><td>SAP China</td><td>I508551</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320167</td><td><span class="badge direct">Direct</span></td><td>2026-04-10</td><td>2026-04-24</td><td>Rotoplas SA de CV</td><td>0000830119</td><td>SAP Mexico</td><td>I864023</td><td>GCF_PSC_AMERICAS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320059</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-09</td><td>2026-04-27</td><td>Dallas/Ft. Worth Intl. Airport Boar</td><td>0000946546</td><td>SAP US Public Sector</td><td>I862361</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320035</td><td><span class="badge direct">Direct</span></td><td>2026-04-09</td><td>2026-04-17</td><td>CSL Behring</td><td>0000976317</td><td>SAP USA</td><td>I834493</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320034</td><td><span class="badge direct">Direct</span></td><td>2026-04-09</td><td>2026-04-15</td><td>PAZ RETAIL AND ENERGY LTD</td><td>0000033977</td><td>SAP Israel Ltd.</td><td>I346360</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000320016</td><td><span class="badge direct">Direct</span></td><td>2026-04-09</td><td>2026-04-27</td><td>SAFILO S.p.A.</td><td>0000814530</td><td>SAP Italia Spa</td><td>I341263</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000319972</td><td><span class="badge direct">Direct</span></td><td>2026-04-08</td><td>2026-04-08</td><td>Teknor Apex Company</td><td>0000866695</td><td>SAP USA</td><td>I532531</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000319876</td><td><span class="badge direct">Direct</span></td><td>2026-04-08</td><td>2026-04-15</td><td>Keter Holdings LTD</td><td>0001729418</td><td>SAP Israel Ltd.</td><td>I569969</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000319875</td><td><span class="badge direct">Direct</span></td><td>2026-04-08</td><td>2026-04-24</td><td>CO2OLTEC Commercial Refrigeration</td><td>0003034870</td><td>SAP CR, s.r.o.</td><td>I500903</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000319818</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-08</td><td>2026-04-08</td><td>Rotarex SA</td><td>0000647671</td><td>SAP Luxembourg S.A.</td><td>I545096</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000319816</td><td><span class="badge direct">Direct</span></td><td>2026-04-08</td><td>2026-05-01</td><td>PT PARAGON UNIVERSA UTAMA</td><td>0003047114</td><td>PT SAP Indonesia</td><td>I520594</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000319815</td><td><span class="badge direct">Direct</span></td><td>2026-04-07</td><td>2026-04-08</td><td>Hanesbrands Inc</td><td>0000836242</td><td>SAP USA</td><td>I529415</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000319795</td><td><span class="badge direct">Direct</span></td><td>2026-04-07</td><td>2026-04-14</td><td>NHL Enterprises, L.P</td><td>0001317085</td><td>SAP USA</td><td>I752898</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000319707</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-07</td><td>2026-04-23</td><td>runITsimple GmbH</td><td>0001714100</td><td>SAP GERMANY</td><td>I768468</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000319684</td><td><span class="badge direct">Direct</span></td><td>2026-04-06</td><td>2026-04-07</td><td>Pall Corporation</td><td>0001039072</td><td>SAP SE</td><td>i854010</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000319668</td><td><span class="badge direct">Direct</span></td><td>2026-04-06</td><td>2026-04-07</td><td>Pall Corporation</td><td>0001039072</td><td>SAP SE</td><td>i854010</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000319584</td><td><span class="badge direct">Direct</span></td><td>2026-04-02</td><td>2026-04-08</td><td>Sunstar Europe SA</td><td>0001740903</td><td>SAP Switzerland</td><td>I584038</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000319556</td><td><span class="badge direct">Direct</span></td><td>2026-04-02</td><td>2026-04-03</td><td>Bombardier Recreational Products In</td><td>0000186562</td><td>SAP Canada</td><td>I764485</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000319532</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-02</td><td>2026-04-02</td><td>KLEPIERRE MANAGEMENT SNC</td><td>0001015704</td><td>SAP France</td><td>I751326</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000319457</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-02</td><td>2026-04-16</td><td>The National Center for Waste Manag</td><td>0002816763</td><td>SAP Saudi SW Trading</td><td>I503315</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000319470</td><td><span class="badge direct">Direct</span></td><td>2026-04-01</td><td>2026-04-02</td><td>ALTEN CALSOFT LABS (INDIA) PRIVATE</td><td>0001710302</td><td>SAP Ireland (Global)</td><td>I537489</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000319462</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-01</td><td>2026-04-02</td><td>Sonny’s Enterprises, LLC.</td><td>0001604494</td><td>SAP USA</td><td>I568635</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000319447</td><td><span class="badge direct">Direct</span></td><td>2026-04-01</td><td>2026-04-01</td><td>Tidewater Inc</td><td>0000915088</td><td>SAP USA</td><td>I531653</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000319444</td><td><span class="badge direct">Direct</span></td><td>2026-04-01</td><td>2026-04-24</td><td>EXFO Inc</td><td>0000512151</td><td>SAP Canada</td><td>I761658</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000319412</td><td><span class="badge direct">Direct</span></td><td>2026-04-01</td><td>2026-05-06</td><td>Schaeffler-CARS Railway Technology</td><td>0002506569</td><td>SAP China</td><td>I507209</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000319403</td><td><span class="badge direct">Direct</span></td><td>2026-04-01</td><td>2026-04-15</td><td>Warsteiner Brauerei</td><td>0000038668</td><td>SAP GERMANY</td><td>I746023</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000319366</td><td><span class="badge indirect">Indirect</span></td><td>2026-04-01</td><td>2026-04-10</td><td>Novatex Limited</td><td>0001913458</td><td>SAP SW &amp; Servi WLL</td><td>I534996</td><td>PSC.TERMINATIONS.CLOUD@SAP.COM</td></tr>
+<tr><td class="rf-id">5000319327</td><td><span class="badge direct">Direct</span></td><td>2026-04-01</td><td>2026-04-20</td><td>Metsäliitto Osuuskunta</td><td>0000468586</td><td>SAP Finland</td><td>I589006</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000319314</td><td><span class="badge direct">Direct</span></td><td>2026-04-01</td><td>2026-04-03</td><td>Global Life Sciences Solutions USA</td><td>0002417329</td><td>SAP USA</td><td>I854010</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+<tr><td class="rf-id">5000319288</td><td><span class="badge direct">Direct</span></td><td>2026-04-01</td><td>2026-04-01</td><td>Intuitive Surgical, Inc.</td><td>0000748396</td><td>SAP USA</td><td>I747549</td><td>CUSTOMERTERMINATIONREQUESTS@SAP.COM</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="row-count" id="rowCount">Showing 138 of 138 records</div>
+  </div>
+
+</div>
+
+<div class="footer">Returned CRFs Q2 2026 &mdash; Confidential &mdash; Generated 2026-05-19</div>
+
+<script>
+function filterTable() {
+  const input = document.getElementById('searchInput').value.toLowerCase();
+  const rows = document.getElementById('tableBody').getElementsByTagName('tr');
+  let visible = 0;
+  for (let row of rows) {
+    if (row.innerText.toLowerCase().includes(input)) {
+      row.style.display = '';
+      visible++;
+    } else {
+      row.style.display = 'none';
+    }
+  }
+  document.getElementById('rowCount').innerText = 'Showing ' + visible + ' of 138 records';
+}
+</script>
+
+</body>
+</html>
